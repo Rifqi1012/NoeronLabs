@@ -1,3 +1,4 @@
+import DiscussionSection from "./DiscussionSection";
 import HeroSection from "./HeroSection";
 import ServiceSection from "./ServiceSection";
 import WebsitePage from "./WebsitePage";
@@ -8,6 +9,7 @@ const LayananPage = () => {
       <HeroSection />
       <ServiceSection />
       <WebsitePage />
+      <DiscussionSection />
     </div>
   );
 };

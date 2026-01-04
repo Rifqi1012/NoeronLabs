@@ -12,7 +12,7 @@ function TimelineCard({ title, desc }: { title: string; desc: string }) {
   return (
     <div
       className="
-        max-w-md rounded-2xl overflow-hidden
+        w-full max-w-md rounded-2xl overflow-hidden
         bg-white/5 backdrop-blur-xl
         border border-white/10
         shadow-[0_12px_40px_rgba(0,0,0,0.45)]
@@ -31,10 +31,8 @@ function TimelineCard({ title, desc }: { title: string; desc: string }) {
 export default function Timeline({ items }: TimelineProps) {
   return (
     <section className="relative w-full py-10">
-      {/* CENTER LINE */}
-      <div className="absolute left-1/2 top-0 -translate-x-1/2 h-full w-px bg-primary-light/60" />
-
-      {/* ITEMS */}
+      <div className="hidden md:block absolute left-1/2 top-0 -translate-x-1/2 h-full w-px bg-primary-main/60" />
+      <div className="md:hidden absolute left-1/2 top-0 -translate-x-1/2 h-full w-px bg-primary-main/60" />
       <div className="relative z-10 flex flex-col gap-16">
         {items.map((item, index) => {
           const side = item.side ?? (index % 2 === 0 ? "left" : "right");
@@ -43,29 +41,35 @@ export default function Timeline({ items }: TimelineProps) {
             <div
               key={index}
               className="
-                relative grid
+                relative
+                grid
                 grid-cols-1
                 md:grid-cols-[1fr_auto_1fr]
                 items-start
               "
             >
-              {/* LEFT COLUMN */}
-              <div className="flex justify-end pr-8">
+              <div className="md:hidden absolute left-1/2 -translate-x-1/2 -top-6 z-20">
+                <span className="h-3 w-3 block rounded-full bg-primary-main shadow-[0_0_14px_rgba(187,47,185,0.8)]" />
+              </div>
+
+              <div className="hidden md:flex justify-end pr-8">
                 {side === "left" && (
                   <TimelineCard title={item.title} desc={item.desc} />
                 )}
               </div>
 
-              {/* CENTER DOT */}
-              <div className="relative flex justify-center">
-                <span className="mt-6 h-3 w-3 rounded-full bg-primary-light shadow-[0_0_14px_rgba(187,47,185,0.8)]" />
+              <div className="hidden md:flex relative justify-center">
+                <span className="mt-6 h-3 w-3 rounded-full bg-primary-main shadow-[0_0_14px_rgba(187,47,185,0.8)]" />
               </div>
 
-              {/* RIGHT COLUMN */}
-              <div className="flex justify-start pl-8">
+              <div className="hidden md:flex justify-start pl-8">
                 {side === "right" && (
                   <TimelineCard title={item.title} desc={item.desc} />
                 )}
+              </div>
+
+              <div className="md:hidden w-full flex justify-center px-4">
+                <TimelineCard title={item.title} desc={item.desc} />
               </div>
             </div>
           );

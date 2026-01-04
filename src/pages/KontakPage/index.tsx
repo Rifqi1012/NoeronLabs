@@ -1,23 +1,15 @@
-import GradientText from "@/components/GradientText"
+import ContactSection from "./ContactSection"
+import ContactUsSection from "./ContactUsSection"
+import HeroSection from "./HeroSection"
+
 
 const KontakPage = () => {
   return (
-    <div>
-          <GradientText
-            colors={["#4015FF", "#BB2FB9"]}
-            animationSpeed={5}
-            showBorder={false}
-            className="
-                      text-[50px] sm:text-[50px] md:text-[50px] lg:text-[100px]
-                      font-extrabold
-                      blur-[0.3px]
-                      select-none
-                      leading-none
-                    "
-          >
-            COMING SOON
-          </GradientText>
-        </div>
+    <div className="space-y-20">
+      <HeroSection />
+      <ContactSection />
+      <ContactUsSection />
+    </div>
   )
 }
 

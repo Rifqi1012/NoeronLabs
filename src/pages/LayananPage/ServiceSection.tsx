@@ -1,5 +1,6 @@
 import website from "../../assets/vector/website.svg";
 import maintenance from "../../assets/vector/maintenance.svg";
+import { IoIosArrowForward } from "react-icons/io";
 
 const ServiceSection = () => {
   return (
@@ -29,20 +30,23 @@ const ServiceSection = () => {
           Solusi Website Modern & Berkelanjutan
         </h2>
 
-        <button
+        <a
+          href="https://wa.me/6282312730633?text=Halo%20Noeron%20Labs,%20saya%20ingin%20konsultasi%20tentang%20layanan%20Website%20Development."
+          target="__blank"
           className="
             mt-4
-            border border-[#E70AFF]
-            text-[#E70AFF]
+            border border-primary-main
+            text-primary-main
             px-6 py-3
             rounded-full
-            hover:bg-[#E70AFF]
+            hover:bg-primary-main
             hover:text-black
             transition-all duration-300
+            flex gap-3 items-center
           "
         >
-          Konsultasi Sekarang
-        </button>
+          Konsultasi Sekarang <IoIosArrowForward />
+        </a>
       </div>
 
       <div
@@ -70,20 +74,23 @@ const ServiceSection = () => {
           Pemantauan & Optimalisasi Sistem Berkelanjutan
         </h2>
 
-        <button
+        <a
+          href="https://wa.me/6282312730633?text=Halo%20Noeron%20Labs,%20saya%20ingin%20konsultasi%20tentang%20layanan%20System%20Maintenance."
+          target="__blank"
           className="
             mt-4
-            border border-[#E70AFF]
-            text-[#E70AFF]
+            border border-primary-main
+            text-primary-main
             px-6 py-3
             rounded-full
-            hover:bg-[#E70AFF]
+            hover:bg-primary-main
             hover:text-black
             transition-all duration-300
+            flex gap-3 items-center
           "
         >
-          Konsultasi Sekarang
-        </button>
+          Konsultasi Sekarang <IoIosArrowForward />
+        </a>
       </div>
     </div>
   );

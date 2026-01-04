@@ -79,9 +79,6 @@ export default function Carousel({
       ? anim.dir === "next"
         ? "opacity-0 -translate-x-6"
         : "opacity-0 translate-x-6"
-      : // phase === "in"
-      anim.dir === "next"
-      ? "opacity-100 translate-x-0"
       : "opacity-100 translate-x-0";
 
   return (
@@ -91,12 +88,13 @@ export default function Carousel({
         onClick={() => go("prev")}
         aria-label="Previous"
         className="
+          hidden md:flex
           absolute left-4 top-1/2 -translate-y-1/2 z-20
           h-16 w-16 rounded-full
-          border border-[#7C3AED]
+          border border-primary-main
           bg-white/5 backdrop-blur
-          text-[#7C3AED]
-          flex items-center justify-center
+          text-primary-main
+          items-center justify-center
           transition hover:bg-white/10
         "
       >
@@ -108,63 +106,103 @@ export default function Carousel({
         onClick={() => go("next")}
         aria-label="Next"
         className="
+          hidden md:flex
           absolute right-4 top-1/2 -translate-y-1/2 z-20
           h-16 w-16 rounded-full
-          border border-[#7C3AED]
+          border border-primary-main
           bg-white/5 backdrop-blur
-          text-[#7C3AED]
-          flex items-center justify-center
+          text-primary-main
+          items-center justify-center
           transition hover:bg-white/10
         "
       >
         <IconChevronRight />
       </button>
 
-      <div
-        className="
-          mx-auto
-          w-[min(1000px,calc(100%-140px))]
-          rounded-[32px]
-          border border-[#7C3AED]/35
-          bg-transparent
-          shadow-[0_0_0_1px_rgba(124,58,237,0.12)]
-          overflow-hidden
-          relative
-        "
-        style={{ minHeight }}
-      >
-        <div className="pointer-events-none absolute inset-0 opacity-20 bg-[linear-gradient(110deg,transparent_52%,rgba(0,0,0,1)_52%,rgba(0,0,0,1)_100%)]" />
-
+      <div className="px-4 md:px-0">
         <div
-          className={[
-            "relative z-10 grid grid-cols-1 md:grid-cols-[260px_1fr] items-center gap-8 px-10 py-12",
-            "transition-all duration-200 ease-out will-change-transform",
-            motionClass,
-          ].join(" ")}
+          className="
+            mx-auto
+            w-[min(1000px,100%)]
+            rounded-[32px]
+            border border-primary-main/35
+            bg-transparent
+            shadow-[0_0_0_1px_rgba(124,58,237,0.12)]
+            overflow-hidden
+            relative
+          "
+          style={{ minHeight }}
         >
-          <div className="flex md:items-center">
-            <h2 className="text-5xl md:text-6xl font-semibold text-white tracking-wide">
-              {active.title}
-            </h2>
-          </div>
+          <div className="pointer-events-none absolute inset-0 opacity-20 bg-[linear-gradient(110deg,transparent_52%,rgba(0,0,0,1)_52%,rgba(0,0,0,1)_100%)]" />
 
-          <div className="self-center text-white/90 text-lg md:text-xl">
-            {Array.isArray(active.description) ? (
-              <ul className="list-decimal pl-6 space-y-2">
-                {active.description.map((item, i) => (
-                  <li key={i} className="leading-relaxed">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="leading-relaxed">{active.description}</p>
-            )}
+          <div
+            className={[
+              "relative z-10 flex flex-col md:grid md:grid-cols-[260px_1fr]",
+              "gap-6 md:gap-8",
+              "px-6 py-8 md:px-10 md:py-12",
+              "text-center md:text-left",
+              "transition-all duration-200 ease-out will-change-transform",
+              motionClass,
+            ].join(" ")}
+          >
+            <div className="flex justify-center md:justify-start md:items-center">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-white tracking-wide">
+                {active.title}
+              </h2>
+            </div>
+
+            <div className="self-center text-white/90 text-base sm:text-lg md:text-xl">
+              {Array.isArray(active.description) ? (
+                <ol className="list-decimal pl-6 md:pl-6 space-y-2 text-left md:text-left">
+                  {active.description.map((item, i) => (
+                    <li key={i} className="leading-relaxed">
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="leading-relaxed">{active.description}</p>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="mt-6 flex justify-center gap-2">
+      <div className="mt-4 flex md:hidden items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => go("prev")}
+          aria-label="Previous"
+          className="
+            h-12 w-12 rounded-full
+            border border-primary-main
+            bg-white/5 backdrop-blur
+            text-primary-main
+            flex items-center justify-center
+            transition hover:bg-white/10
+          "
+        >
+          <IconChevronLeft />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => go("next")}
+          aria-label="Next"
+          className="
+            h-12 w-12 rounded-full
+            border border-primary-main
+            bg-white/5 backdrop-blur
+            text-primary-main
+            flex items-center justify-center
+            transition hover:bg-white/10
+          "
+        >
+          <IconChevronRight />
+        </button>
+      </div>
+
+      <div className="mt-4 md:mt-6 flex justify-center gap-2">
         {safeSlides.map((_, i) => (
           <button
             key={i}

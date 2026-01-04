@@ -18,7 +18,7 @@ const items = [
 const AboutPage = () => {
   return (
     <div className="">
-      <h1 className="text-5xl mb-14 font-semibold text-center">
+      <h1 className="text-3xl md:text-5xl mb-14 font-semibold text-center">
         Mengapa Kami Menjadi Pilihan Tepat untuk Perusahaan Anda
       </h1>
       <TimelineCards items={items} />

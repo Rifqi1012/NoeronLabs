@@ -2,7 +2,7 @@ import { FaInstagram, FaTiktok, FaTwitter } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="bg-transparent w-full text-white border-t border-t-primary-dark rounded-t-3xl">
+    <footer className="bg-transparent w-full text-white border-t border-primary-main/40 rounded-t-3xl">
       <div
         className="
           mx-auto w-full max-w-6xl
@@ -11,13 +11,11 @@ export default function Footer() {
           md:flex-row md:items-start md:justify-between
         "
       >
-        {/* Brand */}
         <div className="md:max-w-sm">
           <h1 className="text-3xl sm:text-4xl font-medium">Noeron</h1>
           <h2 className="mt-3 text-white/80">IT Consulting & Digital Solutions</h2>
         </div>
 
-        {/* Links grid */}
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-3 md:gap-10">
           <div className="space-y-3">
             <h1 className="text-xl sm:text-2xl font-medium text-primary-light">

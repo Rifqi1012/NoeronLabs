@@ -2,6 +2,7 @@ import maintenance from "../../assets/vector/menten.svg";
 import customweb from "../../assets/vector/customweb.svg";
 import landing from "../../assets/vector/Landing.svg";
 import { FaCheckCircle } from "react-icons/fa";
+import { IoIosArrowForward } from "react-icons/io";
 
 const WebsitePage = () => {
   return (
@@ -27,22 +28,26 @@ const WebsitePage = () => {
 
         <div className="space-y-3 min-h-35 w-full">
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Server & Domain Siap Pakai</span>
           </p>
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Desain Web 1 Halaman</span>
           </p>
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Pengoprasian Minor & Perubahan Terbatas</span>
           </p>
         </div>
 
-        <button className="mt-auto border border-[#E70AFF] text-[#E70AFF] px-4 py-3 rounded-full hover:bg-[#E70AFF] hover:text-black transition-all duration-300">
-          Konsultasi Sekarang
-        </button>
+        <a
+          href="https://wa.me/6282312730633?text=Halo%20Noeron%20Labs,%20saya%20ingin%20konsultasi%20tentang%20layanan%20Landing%20Page."
+          target="__blank"
+          className="flex gap-3 items-center mt-auto border border-primary-main text-primary-main px-4 py-3 rounded-full hover:bg-primary-main hover:text-black transition-all duration-300"
+        >
+          Konsultasi Sekarang <IoIosArrowForward />
+        </a>
       </div>
 
       <div
@@ -66,22 +71,26 @@ const WebsitePage = () => {
 
         <div className="space-y-3 min-h-35 w-full">
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Desain & Fiture custom sesuai request</span>
           </p>
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Integrasi API & pihak ketiga</span>
           </p>
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Keamanan & skabilitas tinggi</span>
           </p>
         </div>
 
-        <button className="mt-auto border border-[#E70AFF] text-[#E70AFF] px-4 py-3 rounded-full hover:bg-[#E70AFF] hover:text-black transition-all duration-300">
-          Konsultasi Sekarang
-        </button>
+        <a
+          href="https://wa.me/6282312730633?text=Halo%20Noeron%20Labs,%20saya%20ingin%20konsultasi%20tentang%20layanan%20Custom%20Web."
+          target="__blank"
+          className="flex gap-3 items-center mt-auto border border-primary-main text-primary-main px-4 py-3 rounded-full hover:bg-primary-main hover:text-black transition-all duration-300"
+        >
+          Konsultasi Sekarang <IoIosArrowForward />
+        </a>
       </div>
 
       <div
@@ -105,26 +114,30 @@ const WebsitePage = () => {
 
         <div className="space-y-3 min-h-35 w-full">
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Pemantauan server & uptime 24/7</span>
           </p>
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Perbaikan bug & optimasi performa</span>
           </p>
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Backup & keamanan sistem lanjut</span>
           </p>
           <p className="flex gap-3 items-center text-lg">
-            <FaCheckCircle className="text-[#E70AFF]" />
+            <FaCheckCircle className="text-primary-main" />
             <span>Support teknis dedicated</span>
           </p>
         </div>
 
-        <button className="mt-auto border border-[#E70AFF] text-[#E70AFF] px-4 py-3 rounded-full hover:bg-[#E70AFF] hover:text-black transition-all duration-300">
-          Konsultasi Sekarang
-        </button>
+        <a
+          href="https://wa.me/6282312730633?text=Halo%20Noeron%20Labs,%20saya%20ingin%20konsultasi%20tentang%20layanan%20System%20Maintenance."
+          target="__blank"
+          className="flex gap-3 items-center mt-auto border border-primary-main text-primary-main px-4 py-3 rounded-full hover:bg-primary-main hover:text-black transition-all duration-300"
+        >
+          Konsultasi Sekarang <IoIosArrowForward />
+        </a>
       </div>
     </div>
   );
